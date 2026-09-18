@@ -1,0 +1,53 @@
+# System-wide configuration for Adaptive Agentic Multimodal RAG
+
+project:
+  name: "Adaptive Agentic Multimodal RAG"
+  version: "0.1.0"
+  description: "Cross-Modal Evidence Verification for Hallucination-Resistant Document QA"
+
+ingestion:
+  max_chunk_size: 500
+  chunk_overlap: 50
+  min_image_width: 80
+  min_image_height: 80
+  render_dpi: 150
+  table_strategy: "native"  # native (pymupdf), pdfplumber, camelot
+  enable_ocr: false
+  ocr_engine: "tesseract"
+
+retrieval:
+  top_k: 5
+  rrf_k: 60
+  reranker_enabled: false
+  embedding:
+    provider: "sentence_transformers"
+    model_name: "BAAI/bge-m3"
+    dimension: 1024
+  vector_store:
+    type: "faiss"
+    path: "data/faiss_index"
+
+generation:
+  vlm:
+    provider: "openai_compatible"
+    model_name: "Qwen3-VL-8B-Instruct"
+    api_base: "http://localhost:8000/v1"
+    temperature: 0.1
+    max_tokens: 1500
+
+verification:
+  max_iterations: 3
+  sufficiency_threshold: 0.75
+  scoring_weights:
+    w1_retrieval: 0.20
+    w2_supported: 0.40
+    w3_contradicted: 0.30
+    w4_consistency: 0.10
+  thresholds:
+    critical: 0.80
+    low: 0.50
+
+paths:
+  figures: "data/figures"
+  extracted: "data/extracted"
+  uploads: "data/uploads"
