@@ -671,3 +671,24 @@ If you use this project or framework in your research, please cite it using the 
   month = {August}
 }
 ```
+User Query
+    ↓
+BAAI/bge-m3
+    ↓
+Query Embedding
+    ↓
+FAISS Retrieval
+    ↓
+Relevant Text + Images
+    ↓
+Qwen3-VL-8B-Instruct
+    ↓
+Reasoning + Evidence Verification
+    ↓
+Confidence ≥ 0.8 ?
+   ↙          ↘
+ YES          NO
+  ↓            ↓
+Answer    Verify/Retrieve Again
+             ↓
+        Maximum 3 Loops
