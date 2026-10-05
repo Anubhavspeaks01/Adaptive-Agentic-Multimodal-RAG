@@ -219,7 +219,7 @@ def create_presentation_pdf(output_path: str):
             Paragraph("<b>Core Framework:</b> LangGraph + PyMuPDF + FAISS / Qdrant", styles["TableCell"]),
         ],
         [
-            Paragraph("<b>Current Status:</b> Milestone 1 Live & Active", styles["TableCell"]),
+            Paragraph("<b>Current Status:</b> Milestones 1 to 8 Live & Completed", styles["TableCell"]),
             Paragraph("<b>Total Roadmap:</b> 8 Engineered Milestones", styles["TableCell"]),
         ],
         [
@@ -433,24 +433,24 @@ def create_presentation_pdf(output_path: str):
         ),
         (
             "Milestone 2: Multimodal Embedding & Hybrid Vector Storage",
-            "PHASE 2 (NEXT UP)",
-            ACCENT_AMBER,
+            "COMPLETED & LIVE",
+            ACCENT_GREEN,
             "Index multimodal evidence into dual vector stores. Text chunks and table summaries are embedded using BAAI/bge-m3 (1024-dim dense vectors). Extracted figures and visual charts are indexed via dual representation: visual layout embeddings (SigLIP so400m) and caption embeddings (BGE-M3). Local FAISS store handles fast in-process search, with optional Qdrant cluster support.",
             "SentenceTransformers (bge-m3), SigLIP / OpenCLIP, FAISS-cpu, Qdrant",
             "CanonicalEvidence list -> Vector Indexes (Text Store, Image Store, Table Store)"
         ),
         (
             "Milestone 3: Query Planning & Modality Constraint Routing",
-            "PHASE 3",
-            ACCENT_AMBER,
+            "COMPLETED & LIVE",
+            ACCENT_GREEN,
             "Build an LLM-based Query Planner. Instead of sending raw user questions into a single search box, it analyzes intent, extracts target entities, identifies whether the question requires text, tabular data, or visual charts, and generates targeted sub-queries routed specifically to corresponding vector indices.",
             "Pydantic, OpenAI / vLLM API, Instructor / Structured Outputs",
             "User Query -> Structured QueryPlan (Sub-queries, Target Modalities, Target Pages)"
         ),
         (
             "Milestone 4: Grounded Candidate Answer Generation",
-            "PHASE 4",
-            ACCENT_AMBER,
+            "COMPLETED & LIVE",
+            ACCENT_GREEN,
             "Integrate Vision-Language Models (Qwen2.5-VL / Qwen3-VL / Claude 3.5 Sonnet / GPT-4o) to generate a preliminary draft answer. The prompt injects multimodal context: retrieved text chunks, structured Markdown tables, and cropped figure PNGs. Candidate answers cite specific evidence chunk IDs.",
             "OpenAI API, Anthropic SDK, vLLM / Ollama (Qwen2.5-VL)",
             "Query + Retrieved Multimodal Evidence -> CandidateAnswer (Answer Text + Citation IDs)"
@@ -510,32 +510,32 @@ def create_presentation_pdf(output_path: str):
     milestones_p2 = [
         (
             "Milestone 5: Atomic Claim Decomposition & Attribution",
-            "PHASE 5",
-            ACCENT_AMBER,
+            "COMPLETED & LIVE",
+            ACCENT_GREEN,
             "Deconstruct the candidate answer into fine-grained atomic assertions. Each sentence is parsed so that no claim contains more than one verifiable fact. Every claim is tagged with its target modality (Text, Table, Image, or Cross-Modal relation) and mapped to its candidate source citation.",
             "LangChain / Custom Prompts, Pydantic AtomicClaim Schema",
             "CandidateAnswer -> List[AtomicClaim] (Assertion, Modality, Source Ref)"
         ),
         (
             "Milestone 6: Cross-Modal Evidence Verification Engine",
-            "PHASE 6",
-            ACCENT_AMBER,
+            "COMPLETED & LIVE",
+            ACCENT_GREEN,
             "The mathematical core of the research project. Evaluates every atomic claim against independent retrieved evidence. Classifies claims into four formal states: SUPPORTED, CONTRADICTED, INSUFFICIENT, or UNSUPPORTED. Detects cross-modal discrepancies (e.g., text number != table cell value).",
             "Verification Base Engine, Logic Rules, Exact Bounding Box Matching",
             "AtomicClaim + Evidence Set -> ClaimVerificationResult + CrossModalConflict flags"
         ),
         (
             "Milestone 7: Agentic Re-Retrieval & Failure Diagnosis (LangGraph)",
-            "PHASE 7",
-            ACCENT_AMBER,
+            "COMPLETED & LIVE",
+            ACCENT_GREEN,
             "Orchestrates the verification loop as a LangGraph state machine. When a claim is CONTRADICTED or INSUFFICIENT, the Failure Diagnostician determines the cause (temporal shift, unit mismatch, missing footnote) and formulates an expanded query. Search is re-executed with strict iteration budget control (max 3 loops).",
             "LangGraph, StateMachine Nodes, Diagnostic Prompting",
             "Verification Failures -> ReRetrievalAction (Expanded Query, Modality, Budget)"
         ),
         (
             "Milestone 8: Evidence Scoring, Selective Abstention & Benchmark Suite",
-            "PHASE 8",
-            ACCENT_AMBER,
+            "COMPLETED & LIVE",
+            ACCENT_GREEN,
             "Computes a multi-signal Verification Confidence Score (VCS). Implements strict abstention rules: if VCS < 0.50, the agent explicitly refuses to answer and provides a structured explanation of the missing or conflicting evidence. Evaluates against 4 baselines across the 5-scenario conflict benchmark.",
             "VCS Scoring Function, Evaluation Harness, Streamlit Verification Trail UI",
             "Final Verified Answer OR Structured Abstention Report + Full Benchmark Metrics"
@@ -546,7 +546,7 @@ def create_presentation_pdf(output_path: str):
         m_table_data = [
             [
                 Paragraph(f"<b>{title}</b>", styles["H2"]),
-                Paragraph(f"<b>[{status}]</b>", styles["StatusPillPlanned"]),
+                Paragraph(f"<b>[{status}]</b>", styles["StatusPillActive"] if "COMPLETED" in status else styles["StatusPillPlanned"]),
             ],
             [
                 Paragraph(f"<b>What It Does:</b> {desc}", styles["TableCell"]),

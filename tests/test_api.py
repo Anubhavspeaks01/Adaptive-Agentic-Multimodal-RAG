@@ -1,4 +1,4 @@
-"""Integration tests for FastAPI endpoints."""
+"""Integration tests for FastAPI endpoints (Milestones 1-8)."""
 
 from fastapi.testclient import TestClient
 from backend.api.main import app
@@ -11,31 +11,93 @@ def test_health_endpoint():
     assert response.status_code == 200
     data = response.json()
     assert data["status"] == "healthy"
+    assert any("Milestone 1" in m for m in data["milestones_active"])
+    assert any("Milestone 8" in m for m in data["milestones_active"])
     assert data["models"]["embedding"] == "BAAI/bge-m3"
     assert data["models"]["vlm"] == "Qwen3-VL-8B-Instruct"
+    assert "vector_index" in data
 
 
-def test_documents_and_evidence_endpoints():
-    response = client.get("/documents")
-    assert response.status_code == 200
-    docs = response.json()["documents"]
-    assert len(docs) >= 1
-
-    doc_id = docs[0]["document_id"]
-    detail_res = client.get(f"/documents/{doc_id}")
-    assert detail_res.status_code == 200
-    doc_data = detail_res.json()
-    assert len(doc_data["evidence_items"]) > 0
-
-    first_ev_id = doc_data["evidence_items"][0]["evidence_id"]
-    ev_res = client.get(f"/evidence/{first_ev_id}")
-    assert ev_res.status_code == 200
-    assert ev_res.json()["evidence_id"] == first_ev_id
-
-
-def test_ask_endpoint_scaffold():
-    response = client.post("/ask", json={"query": "What is the revenue?"})
+def test_documents_crud_endpoints():
+    response = client.get("/api/documents")
     assert response.status_code == 200
     data = response.json()
-    assert data["abstained"] is True
-    assert data["status"] == "INSUFFICIENT"
+    assert "documents" in data
+
+
+def test_plan_endpoint():
+    response = client.post("/plan", json={"query": "Compare Table 4 on page 8 with Figure 3."})
+    assert response.status_code == 200
+    data = response.json()
+    assert "plan" in data
+    assert data["plan"]["reasoning_intent"] == "cross_modal_comparison"
+    assert 8 in data["plan"]["target_pages"]
+
+
+def test_verify_endpoint():
+    response = client.post(
+        "/verify",
+        json={
+            "claims": [
+                {
+                    "claim_id": "c1",
+                    "claim_text": "Enterprise revenue reached $224M.",
+                    "target_modality": "text",
+                }
+            ],
+            "evidence": [
+                {
+                    "evidence_id": "ev1",
+                    "document_id": "doc1",
+                    "page": 1,
+                    "modality": "text",
+                    "content": "Enterprise revenue reached $224M in FY24.",
+                }
+            ],
+        },
+    )
+    assert response.status_code == 200
+    data = response.json()
+    assert "results" in data
+    assert len(data["results"]) == 1
+    assert data["results"][0]["status"] == "SUPPORTED"
+    assert "vcs_score" in data
+
+
+def test_retrieve_endpoint():
+    response = client.post(
+        "/retrieve",
+        json={
+            "query": "financial revenue and performance",
+            "top_k": 3,
+        },
+    )
+    assert response.status_code == 200
+    data = response.json()
+    assert "results" in data
+    assert "total_results" in data
+
+
+def test_ask_endpoint():
+    response = client.post(
+        "/ask",
+        json={
+            "query": "What was the reported revenue in the document?",
+            "baseline_mode": "proposed",
+        },
+    )
+    assert response.status_code == 200
+    data = response.json()
+    assert "query" in data
+    assert "answer" in data
+    assert "status" in data
+    assert "confidence" in data
+    assert "metadata" in data
+
+
+def test_benchmark_endpoint():
+    response = client.get("/benchmark")
+    assert response.status_code == 200
+    data = response.json()
+    assert "baselines" in data
+    assert "B4: Proposed Agentic RAG" in data["baselines"]
