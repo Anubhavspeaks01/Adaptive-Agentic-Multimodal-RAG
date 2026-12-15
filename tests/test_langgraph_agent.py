@@ -3,12 +3,13 @@
 from agent.diagnostician import FailureDiagnostician
 from agent.graph import MultimodalAgent
 from backend.services.retrieval_service import get_retrieval_service
+from generation.llm_client import MultimodalLLMClient
 from ingestion.schemas import ModalityType
 from verification.base import ClaimVerificationResult, CrossModalConflict, VerificationStatus
 
 
 def test_failure_diagnostician():
-    diagnostician = FailureDiagnostician()
+    diagnostician = FailureDiagnostician(llm_client=MultimodalLLMClient(api_key=""))
     failures = [
         ClaimVerificationResult(
             claim_id="c1",
@@ -35,7 +36,11 @@ def test_failure_diagnostician():
 
 def test_multimodal_agent_graph_execution():
     retrieval_service = get_retrieval_service()
-    agent = MultimodalAgent(retrieval_service=retrieval_service, max_iterations=2)
+    agent = MultimodalAgent(
+        retrieval_service=retrieval_service,
+        max_iterations=2,
+        llm_client=MultimodalLLMClient(api_key=""),
+    )
 
     state = agent.run("What is the revenue in the document?")
     assert "final_answer" in state

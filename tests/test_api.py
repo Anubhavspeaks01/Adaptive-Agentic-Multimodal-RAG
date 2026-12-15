@@ -14,7 +14,7 @@ def test_health_endpoint():
     assert any("Milestone 1" in m for m in data["milestones_active"])
     assert any("Milestone 8" in m for m in data["milestones_active"])
     assert data["models"]["embedding"] == "BAAI/bge-m3"
-    assert data["models"]["vlm"] == "Qwen3-VL-8B-Instruct"
+    assert data["models"]["vlm"] == "gemini-3.5-flash-lite"
     assert "vector_index" in data
 
 
@@ -78,7 +78,16 @@ def test_retrieve_endpoint():
     assert "total_results" in data
 
 
-def test_ask_endpoint():
+def test_ask_endpoint(monkeypatch):
+    from backend.api.main import agent_service
+    from generation.llm_client import MultimodalLLMClient
+    monkeypatch.setattr(agent_service.agent, "llm_client", MultimodalLLMClient(api_key=""))
+    monkeypatch.setattr(agent_service.agent.vlm, "llm_client", MultimodalLLMClient(api_key=""))
+    monkeypatch.setattr(agent_service.agent.planner, "llm_client", MultimodalLLMClient(api_key=""))
+    monkeypatch.setattr(agent_service.agent.grader, "llm_client", MultimodalLLMClient(api_key=""))
+    monkeypatch.setattr(agent_service.agent.verifier, "llm_client", MultimodalLLMClient(api_key=""))
+    monkeypatch.setattr(agent_service.agent.conflict_detector, "llm_client", MultimodalLLMClient(api_key=""))
+    monkeypatch.setattr(agent_service.agent.diagnostician, "llm_client", MultimodalLLMClient(api_key=""))
     response = client.post(
         "/ask",
         json={
@@ -95,7 +104,10 @@ def test_ask_endpoint():
     assert "metadata" in data
 
 
-def test_benchmark_endpoint():
+def test_benchmark_endpoint(monkeypatch):
+    from backend.api.main import agent_service
+    from benchmarks.run_evals import BenchmarkEvaluator
+    monkeypatch.setattr(agent_service, "evaluator", BenchmarkEvaluator(offline=True))
     response = client.get("/benchmark")
     assert response.status_code == 200
     data = response.json()

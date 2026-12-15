@@ -2,7 +2,7 @@
 
 project:
   name: "Adaptive Agentic Multimodal RAG"
-  version: "0.1.0"
+  version: "0.2.0"
   description: "Cross-Modal Evidence Verification for Hallucination-Resistant Document QA"
 
 ingestion:
@@ -11,33 +11,39 @@ ingestion:
   min_image_width: 80
   min_image_height: 80
   render_dpi: 150
-  table_strategy: "native"  # native (pymupdf), pdfplumber, camelot
-  enable_ocr: false
+  table_strategy: "auto"  # auto (pymupdf + pdfplumber fallback), native, pdfplumber
+  enable_ocr: true
   ocr_engine: "tesseract"
+  enable_vlm_figure_captioning: true
 
 retrieval:
   top_k: 5
   rrf_k: 60
-  reranker_enabled: false
+  reranker_enabled: true
+  reranker_model_name: "BAAI/bge-reranker-base"
+  reranker_candidate_pool: 20
   embedding:
     provider: "sentence_transformers"
     model_name: "BAAI/bge-m3"
     dimension: 1024
+  vision_embedding:
+    model_name: "google/siglip-base-patch16-224"
+    dimension: 768
   vector_store:
     type: "faiss"
     path: "data/faiss_index"
 
 generation:
-  vlm:
-    provider: "openai_compatible"
-    model_name: "Qwen3-VL-8B-Instruct"
-    api_base: "http://localhost:8000/v1"
-    temperature: 0.1
-    max_tokens: 1500
+  provider: "gemini"  # gemini, openai_compatible
+  model_name: "gemini-3.5-flash-lite"
+  api_base: "http://localhost:8000/v1"
+  temperature: 0.1
+  max_tokens: 2048
 
 verification:
   max_iterations: 3
   sufficiency_threshold: 0.75
+  crag_relevance_threshold: 0.35
   scoring_weights:
     w1_retrieval: 0.20
     w2_supported: 0.40

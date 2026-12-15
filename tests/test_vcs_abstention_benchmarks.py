@@ -45,7 +45,7 @@ def test_selective_abstention():
 
 
 def test_benchmark_evaluator():
-    evaluator = BenchmarkEvaluator()
+    evaluator = BenchmarkEvaluator(offline=True)
     results = evaluator.evaluate_all_baselines()
     assert "B1: VLM-Only" in results
     assert "B2: Text-Only RAG" in results

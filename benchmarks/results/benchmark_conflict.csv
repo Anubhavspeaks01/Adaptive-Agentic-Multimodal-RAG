@@ -1,0 +1,9 @@
+method,abstention_f1,abstention_precision,abstention_recall,answer_relevance,avg_loops,avg_tokens,bert_score,claim_support_rate,contradiction_rate,faithfulness,latency_sec,rouge_l,total_claims_evaluated
+B1: VLM-Only,0.0,0.0,0.0,1.0,1.0,0.0,0.6267,0.8,0.0,0.0,24.26,0.2557,5
+B2: Text-Only RAG,0.5,1.0,0.3333,0.473,1.0,0.0,0.681,0.8,0.2,0.4409,0.105,0.1753,5
+B3: Standard MM-RAG,0.0,0.0,0.0,0.6095,1.0,0.0,0.7549,0.8667,0.1333,0.5634,0.452,0.2241,15
+B4: Proposed Agentic RAG,0.6667,0.6667,0.6667,0.5016,2.6,0.0,0.7212,0.8667,0.1333,0.2348,0.27,0.1516,15
+Ablation: w/o Reranker,0.6667,0.6667,0.6667,0.5016,2.6,0.0,0.7212,0.8667,0.1333,0.2348,0.2,0.1516,15
+Ablation: w/o BM25,0.6667,0.6667,0.6667,0.5016,2.6,0.0,0.7212,0.8667,0.1333,0.2348,0.256,0.1516,15
+Ablation: w/o Visual,0.6667,0.6667,0.6667,0.5016,2.6,0.0,0.7212,0.8667,0.1333,0.2348,0.264,0.1516,15
+Ablation: w/o CRAG & Verify,0.0,0.0,0.0,0.6095,1.0,0.0,0.7549,0.8667,0.1333,0.5634,0.213,0.2241,15

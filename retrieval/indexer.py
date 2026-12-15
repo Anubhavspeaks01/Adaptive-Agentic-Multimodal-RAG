@@ -1,11 +1,11 @@
 """Multimodal Indexer Pipeline.
 
-Processes ExtractedDocument canonical evidence items, computes dense text embeddings
-and visual/caption dual representations, and indexes them into vector storage.
+Processes ExtractedDocument canonical evidence items, computes dense text embeddings (BGE-M3)
+for text/tables/captions/figure-descriptions AND dedicated SigLIP visual embeddings in a
+separate visual vector store (when configured) for true cross-modal text-to-image search.
 """
 
 import logging
-from pathlib import Path
 from typing import Dict, List, Optional
 from ingestion.schemas import CanonicalEvidence, ExtractedDocument, ModalityType
 from retrieval.base import EmbeddingModel, MultimodalEmbeddingModel, VectorStore
@@ -16,19 +16,20 @@ logger = logging.getLogger(__name__)
 
 
 class MultimodalIndexer:
-    """Indexes canonical multimodal evidence into vector stores."""
+    """Indexes canonical multimodal evidence into semantic text and visual vector stores."""
 
     def __init__(
         self,
         vector_store: VectorStore,
         text_embedding_model: Optional[EmbeddingModel] = None,
         visual_embedding_model: Optional[MultimodalEmbeddingModel] = None,
+        visual_store: Optional[VectorStore] = None,
     ):
         self.vector_store = vector_store
+        self.visual_store = visual_store
         self.text_embedding = text_embedding_model or get_text_embedding_model()
-        self.visual_embedding = visual_embedding_model or FastVisualEmbeddingModel(
-            dimension=self.vector_store.dimension if hasattr(self.vector_store, "dimension") else 1024
-        )
+        text_dim = getattr(self.vector_store, "dimension", 1024)
+        self.visual_embedding = visual_embedding_model or FastVisualEmbeddingModel(dimension=text_dim)
         self.dual_embedder = DualMultimodalEmbedder(
             visual_model=self.visual_embedding,
             text_model=self.text_embedding,
@@ -37,12 +38,9 @@ class MultimodalIndexer:
     def index_evidence_items(
         self, items: List[CanonicalEvidence]
     ) -> Dict[str, int]:
-        """Indexes a list of CanonicalEvidence items into the vector store.
-        
-        Handles Text, Table, Image, and Caption modalities with proper embedding strategies.
-        """
+        """Index CanonicalEvidence items across semantic text and visual vector spaces."""
         if not items:
-            return {"total": 0, "text": 0, "table": 0, "image": 0, "caption": 0}
+            return {"total": 0, "text": 0, "table": 0, "image": 0, "caption": 0, "visual_vectors": 0}
 
         text_items: List[CanonicalEvidence] = []
         table_items: List[CanonicalEvidence] = []
@@ -61,6 +59,7 @@ class MultimodalIndexer:
                 caption_items.append(item)
 
         total_indexed = 0
+        visual_indexed = 0
 
         # 1. Index Text items
         if text_items:
@@ -72,7 +71,7 @@ class MultimodalIndexer:
             self.vector_store.add_evidence(text_items, embeddings)
             total_indexed += len(text_items)
 
-        # 2. Index Table items (Table Markdown + Caption)
+        # 2. Index Table items (Table Caption + Markdown)
         if table_items:
             tbl_texts = [
                 f"Table Caption: {item.caption or ''}\n{item.content}".strip()
@@ -89,23 +88,28 @@ class MultimodalIndexer:
             self.vector_store.add_evidence(caption_items, embeddings)
             total_indexed += len(caption_items)
 
-        # 4. Index Image items (Dual representation: Visual layout + Caption fallback)
+        # 4. Index Image items into BOTH semantic text store (VLM description + caption)
+        #    and dedicated visual store (SigLIP image features)
         if image_items:
-            img_embeddings: List[List[float]] = []
+            semantic_texts = []
             for item in image_items:
-                dual_result = self.dual_embedder.embed_figure(
-                    image_path=item.source_path,
-                    caption=item.caption,
-                    description=item.content,
-                )
-                # If visual embedding exists, use it; otherwise fallback to caption embedding
-                vec = dual_result.get("visual") or dual_result.get("caption")
-                if vec is None:
-                    vec = self.text_embedding.embed_query(item.content)
-                img_embeddings.append(vec)
+                parts = []
+                if item.caption:
+                    parts.append(item.caption)
+                if item.content and item.content != item.caption:
+                    parts.append(item.content)
+                semantic_texts.append(" ".join(parts).strip() or f"Figure on page {item.page}")
 
-            self.vector_store.add_evidence(image_items, img_embeddings)
+            semantic_embeddings = self.text_embedding.embed_documents(semantic_texts)
+            self.vector_store.add_evidence(image_items, semantic_embeddings)
             total_indexed += len(image_items)
+
+            if self.visual_store is not None:
+                image_paths = [item.source_path or "" for item in image_items]
+                visual_vecs = self.visual_embedding.embed_images(image_paths)
+                if visual_vecs and len(visual_vecs) == len(image_items):
+                    self.visual_store.add_evidence(image_items, visual_vecs)
+                    visual_indexed = len(image_items)
 
         return {
             "total": total_indexed,
@@ -113,8 +117,9 @@ class MultimodalIndexer:
             "table": len(table_items),
             "image": len(image_items),
             "caption": len(caption_items),
+            "visual_vectors": visual_indexed,
         }
 
     def index_document(self, doc: ExtractedDocument) -> Dict[str, int]:
-        """Indexes all canonical evidence items in an ExtractedDocument."""
+        """Index all canonical evidence items in an ExtractedDocument."""
         return self.index_evidence_items(doc.evidence_items)

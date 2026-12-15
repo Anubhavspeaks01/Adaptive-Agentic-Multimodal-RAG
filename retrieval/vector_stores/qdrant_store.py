@@ -214,6 +214,50 @@ class QdrantVectorStore(VectorStore):
 
         return []
 
+    def get_items(self, document_id: Optional[str] = None) -> List[CanonicalEvidence]:
+        """Return stored evidence items (for full-corpus BM25 scoring)."""
+        if self._client is not None:
+            try:
+                from qdrant_client.http import models
+                q_filter = None
+                if document_id is not None:
+                    q_filter = models.Filter(
+                        must=[models.FieldCondition(key="document_id", match=models.MatchValue(value=document_id))]
+                    )
+                points, _ = self._client.scroll(
+                    collection_name=self.collection_name,
+                    scroll_filter=q_filter,
+                    limit=10000,
+                    with_payload=True,
+                    with_vectors=False,
+                )
+                items = []
+                for pt in points:
+                    p = pt.payload or {}
+                    items.append(
+                        CanonicalEvidence(
+                            evidence_id=p["evidence_id"],
+                            document_id=p["document_id"],
+                            modality=ModalityType(p["modality"]),
+                            page=p["page"],
+                            section=p.get("section") or None,
+                            content=p["content"],
+                            caption=p.get("caption") or None,
+                            figure_id=p.get("figure_id") or None,
+                            table_id=p.get("table_id") or None,
+                            source_path=p.get("source_path") or None,
+                            bounding_box=p.get("bounding_box"),
+                            metadata=p.get("metadata", {}),
+                        )
+                    )
+                return items
+            except Exception as e:
+                logger.warning(f"Qdrant scroll failed: {e}")
+
+        if document_id is not None:
+            return [it for it in self._fallback_items if it.document_id == document_id]
+        return list(self._fallback_items)
+
     def save(self, path: str) -> None:
         """Qdrant automatically persists when path is configured during initialization."""
         pass

@@ -276,7 +276,9 @@ with tab_qa:
         c1, c2, c3 = st.columns([2, 1, 1])
 
         with c1:
-            if vcs >= 0.80:
+            if abstained:
+                bg, fg, badge_txt = "#FEF2F2", "#991B1B", "LOW (ABSTAINED)"
+            elif vcs >= 0.80:
                 bg, fg, badge_txt = "#ECFDF5", "#065F46", "HIGH CONFIDENCE"
             elif vcs >= 0.50:
                 bg, fg, badge_txt = "#FFFBEB", "#92400E", "MODERATE (WARNED)"
@@ -307,9 +309,14 @@ with tab_qa:
             with st.expander(f"🔬 Atomic Claims Breakdown ({len(claims)} assertions)", expanded=True):
                 claim_rows = []
                 for c in claims:
+                    st_type = getattr(c, "support_type", None)
+                    st_type_val = st_type.value if hasattr(st_type, "value") else str(st_type or "none")
+                    c_conf = getattr(c, "confidence", 0.0)
                     claim_rows.append({
                         "Claim ID": c.claim_id,
                         "Status": c.status.value if hasattr(c.status, "value") else str(c.status),
+                        "Support Type": st_type_val,
+                        "Confidence": f"{float(c_conf):.2f}",
                         "Coverage": f"{c.coverage:.2f}",
                         "Supporting Evidence": ", ".join(c.supporting_evidence) if c.supporting_evidence else "—",
                         "Contradicting Evidence": ", ".join(c.contradicting_evidence) if c.contradicting_evidence else "—",

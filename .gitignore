@@ -47,6 +47,7 @@ data/samples/*
 !data/samples/.gitkeep
 data/uploads/*
 !data/uploads/.gitkeep
+data/benchmark_cache/
 
 # Pytest / Coverage
 .pytest_cache/

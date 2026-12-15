@@ -1,7 +1,7 @@
 """Abstract interfaces and schemas for Query Planning and Agentic Actions."""
 
 from abc import ABC, abstractmethod
-from typing import List, Optional
+from typing import Dict, List, Optional
 from pydantic import BaseModel, Field
 from ingestion.schemas import ModalityType
 from verification.base import ClaimVerificationResult, CrossModalConflict
@@ -16,11 +16,12 @@ class QueryPlan(BaseModel):
     target_figures: Optional[List[str]] = None
     target_tables: Optional[List[str]] = None
     sub_queries: List[str] = Field(default_factory=list)
+    sub_query_modalities: Dict[str, List[ModalityType]] = Field(default_factory=dict)
     reasoning_intent: Optional[str] = None
 
 
 class ReRetrievalAction(BaseModel):
-    """Targeted re-retrieval action triggered by verification failures."""
+    """Targeted re-retrieval action triggered by verification or CRAG failures."""
     action_type: str = Field(description="e.g. search_caption, search_adjacent_page, switch_modality")
     expanded_query: str
     target_modalities: List[ModalityType] = Field(default_factory=list)

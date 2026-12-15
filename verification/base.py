@@ -18,6 +18,14 @@ class VerificationStatus(str, Enum):
     INSUFFICIENT = "INSUFFICIENT"
 
 
+class SupportType(str, Enum):
+    DIRECT_TEXT = "direct_text"
+    DIRECT_VISUAL = "direct_visual"
+    CROSS_MODAL = "cross_modal"
+    INFERRED = "inferred"
+    NONE = "none"
+
+
 class ClaimVerificationResult(BaseModel):
     """Fine-grained verification outcome for a single atomic claim."""
     claim_id: str
@@ -25,6 +33,16 @@ class ClaimVerificationResult(BaseModel):
     supporting_evidence: List[str] = Field(default_factory=list, description="IDs of supporting evidence units")
     contradicting_evidence: List[str] = Field(default_factory=list, description="IDs of contradicting evidence units")
     coverage: float = Field(default=0.0, ge=0.0, le=1.0, description="Fraction of required parameters found")
+    support_type: SupportType = Field(
+        default=SupportType.NONE,
+        description="Grounding mode: direct_text, direct_visual, cross_modal, inferred, or none",
+    )
+    confidence: float = Field(
+        default=0.0,
+        ge=0.0,
+        le=1.0,
+        description="Claim-level verification confidence combining status, support type, coverage, and evidence quality",
+    )
     rationale: Optional[str] = Field(default=None, description="Internal reasoning trace")
 
 

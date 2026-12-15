@@ -1,0 +1,218 @@
+[
+  {
+    "evidence_id": "doc_67062451f9e8920f_p2_fig_01",
+    "document_id": "doc_67062451f9e8920f",
+    "modality": "image",
+    "page": 2,
+    "section": null,
+    "content": "Visual figure/chart on page 2.",
+    "caption": null,
+    "figure_id": "doc_67062451f9e8920f_p2_fig_01",
+    "table_id": null,
+    "bounding_box": {
+      "x0": 48.96,
+      "y0": 88.12,
+      "x1": 306.02,
+      "y1": 288.99,
+      "page_width": 612.0,
+      "page_height": 792.0
+    },
+    "source_path": "data/figures/doc_67062451f9e8920f_p2_fig_01.png",
+    "embedding_id": null,
+    "metadata": {
+      "width": 536,
+      "height": 420,
+      "format": "png",
+      "has_vlm_description": false
+    }
+  },
+  {
+    "evidence_id": "doc_67062451f9e8920f_p2_fig_02",
+    "document_id": "doc_67062451f9e8920f",
+    "modality": "image",
+    "page": 2,
+    "section": null,
+    "content": "Visual figure/chart on page 2.",
+    "caption": null,
+    "figure_id": "doc_67062451f9e8920f_p2_fig_02",
+    "table_id": null,
+    "bounding_box": {
+      "x0": 311.98,
+      "y0": 50.54,
+      "x1": 563.88,
+      "y1": 251.4,
+      "page_width": 612.0,
+      "page_height": 792.0
+    },
+    "source_path": "data/figures/doc_67062451f9e8920f_p2_fig_02.png",
+    "embedding_id": null,
+    "metadata": {
+      "width": 526,
+      "height": 419,
+      "format": "png",
+      "has_vlm_description": false
+    }
+  },
+  {
+    "evidence_id": "doc_67062451f9e8920f_p2_fig_03",
+    "document_id": "doc_67062451f9e8920f",
+    "modality": "image",
+    "page": 2,
+    "section": null,
+    "content": "Fig. 2. CBMIR\u2019s system design",
+    "caption": "Fig. 2. CBMIR\u2019s system design",
+    "figure_id": "doc_67062451f9e8920f_p2_fig_03",
+    "table_id": null,
+    "bounding_box": {
+      "x0": 311.98,
+      "y0": 281.84,
+      "x1": 574.17,
+      "y1": 482.69,
+      "page_width": 612.0,
+      "page_height": 792.0
+    },
+    "source_path": "data/figures/doc_67062451f9e8920f_p2_fig_03.png",
+    "embedding_id": null,
+    "metadata": {
+      "width": 548,
+      "height": 419,
+      "format": "png",
+      "has_vlm_description": false
+    }
+  },
+  {
+    "evidence_id": "doc_67062451f9e8920f_p3_fig_01",
+    "document_id": "doc_67062451f9e8920f",
+    "modality": "image",
+    "page": 3,
+    "section": null,
+    "content": "Fig. 3. This model includes three dense layers, two drop-outs, and one global",
+    "caption": "Fig. 3. This model includes three dense layers, two drop-outs, and one global",
+    "figure_id": "doc_67062451f9e8920f_p3_fig_01",
+    "table_id": null,
+    "bounding_box": {
+      "x0": 48.96,
+      "y0": 147.27,
+      "x1": 311.15,
+      "y1": 348.12,
+      "page_width": 612.0,
+      "page_height": 792.0
+    },
+    "source_path": "data/figures/doc_67062451f9e8920f_p3_fig_01.png",
+    "embedding_id": null,
+    "metadata": {
+      "width": 547,
+      "height": 420,
+      "format": "png",
+      "has_vlm_description": false
+    }
+  },
+  {
+    "evidence_id": "doc_67062451f9e8920f_p4_fig_01",
+    "document_id": "doc_67062451f9e8920f",
+    "modality": "image",
+    "page": 4,
+    "section": null,
+    "content": "Fig. 4. (a) MS query image, (b) Represent 10 most relevant images",
+    "caption": "Fig. 4. (a) MS query image, (b) Represent 10 most relevant images",
+    "figure_id": "doc_67062451f9e8920f_p4_fig_01",
+    "table_id": null,
+    "bounding_box": {
+      "x0": 48.96,
+      "y0": 262.64,
+      "x1": 306.01,
+      "y1": 416.63,
+      "page_width": 612.0,
+      "page_height": 792.0
+    },
+    "source_path": "data/figures/doc_67062451f9e8920f_p4_fig_01.png",
+    "embedding_id": null,
+    "metadata": {
+      "width": 536,
+      "height": 321,
+      "format": "png",
+      "has_vlm_description": false
+    }
+  },
+  {
+    "evidence_id": "doc_67062451f9e8920f_p4_fig_02",
+    "document_id": "doc_67062451f9e8920f",
+    "modality": "image",
+    "page": 4,
+    "section": null,
+    "content": "Fig. 5. (a) MS query image (b) Represent 10 most relevant images with Sim-",
+    "caption": "Fig. 5. (a) MS query image (b) Represent 10 most relevant images with Sim-",
+    "figure_id": "doc_67062451f9e8920f_p4_fig_02",
+    "table_id": null,
+    "bounding_box": {
+      "x0": 48.96,
+      "y0": 474.86,
+      "x1": 306.0,
+      "y1": 628.85,
+      "page_width": 612.0,
+      "page_height": 792.0
+    },
+    "source_path": "data/figures/doc_67062451f9e8920f_p4_fig_02.png",
+    "embedding_id": null,
+    "metadata": {
+      "width": 536,
+      "height": 322,
+      "format": "png",
+      "has_vlm_description": false
+    }
+  },
+  {
+    "evidence_id": "doc_67062451f9e8920f_p4_fig_03",
+    "document_id": "doc_67062451f9e8920f",
+    "modality": "image",
+    "page": 4,
+    "section": null,
+    "content": "Fig. 6. (A) Training Accuracy (B) Training Loss",
+    "caption": "Fig. 6. (A) Training Accuracy (B) Training Loss",
+    "figure_id": "doc_67062451f9e8920f_p4_fig_03",
+    "table_id": null,
+    "bounding_box": {
+      "x0": 311.98,
+      "y0": 50.54,
+      "x1": 569.02,
+      "y1": 184.44,
+      "page_width": 612.0,
+      "page_height": 792.0
+    },
+    "source_path": "data/figures/doc_67062451f9e8920f_p4_fig_03.png",
+    "embedding_id": null,
+    "metadata": {
+      "width": 537,
+      "height": 280,
+      "format": "png",
+      "has_vlm_description": false
+    }
+  },
+  {
+    "evidence_id": "doc_7a720796b9deeac5_p1_fig_01",
+    "document_id": "doc_7a720796b9deeac5",
+    "modality": "image",
+    "page": 1,
+    "section": null,
+    "content": "Visual Analysis: Based on the image provided, here is a concise description of the figure:\n\n* **Figure Type:** A multi-panel image figure consisting of four sub-images labeled (a), (b), (c), and (d).\n* **Labels and Components:** \n  * The figure is captioned: \"Fig. 1. (A) T1-weighted, (B) PD-weighted, (C) T2-weighted, and (D) FLAIR images. The red arrows indicate the presence of multiple sclerosis (MS) lesions.\"\n  * Sub-images (a) through (d) display MRI brain scans representing different weighting modalities.\n  * Red arrows point out specific regions of interest identified as MS lesions.\n* **Numerical Values / Trends / Comparisons:** No numerical values, charts, or quantitative comparisons are shown in this figure; it serves strictly as a qualitative medical imaging reference demonstrating four distinct MRI modalities (T1, PD, T2, and FLAIR) used for detecting multiple sclerosis lesions.",
+    "caption": null,
+    "figure_id": "doc_7a720796b9deeac5_p1_fig_01",
+    "table_id": null,
+    "bounding_box": {
+      "x0": 0.0,
+      "y0": 227.52,
+      "x1": 595.0,
+      "y1": 614.48,
+      "page_width": 595.0,
+      "page_height": 842.0
+    },
+    "source_path": "data/figures/doc_7a720796b9deeac5_p1_fig_01.png",
+    "embedding_id": null,
+    "metadata": {
+      "width": 1240,
+      "height": 807,
+      "format": "png",
+      "has_vlm_description": true
+    }
+  }
+]

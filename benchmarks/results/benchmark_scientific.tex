@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lcccccccccc}
+\toprule
+Method & R@5 $\uparrow$ & MRR $\uparrow$ & Faith. $\uparrow$ & Rel. $\uparrow$ & ROUGE-L $\uparrow$ & BERTScore $\uparrow$ & Support $\uparrow$ & Contra $\downarrow$ & Abst. F1 $\uparrow$ & Lat. (s) \\
+\midrule
+B1: VLM-Only & 0.000 & 0.000 & 0.000 & 0.758 & 0.224 & 0.756 & 1.000 & 0.000 & 0.000 & 3.71 \\
+B2: Text-Only RAG & 0.667 & 0.667 & 0.669 & 0.719 & 0.278 & 0.793 & 1.000 & 0.000 & 0.000 & 4.28 \\
+B3: Standard MM-RAG & 0.643 & 0.714 & 0.681 & 0.713 & 0.272 & 0.779 & 1.000 & 0.000 & 0.000 & 4.84 \\
+B4: Proposed Agentic RAG & 0.619 & 0.714 & 0.938 & 0.850 & 0.325 & 0.719 & 0.828 & 0.069 & 0.500 & 38.15 \\
+Ablation: w/o Reranker & 0.571 & 0.691 & 0.919 & 0.950 & 0.308 & 0.672 & 0.825 & 0.050 & 0.400 & 42.36 \\
+Ablation: w/o BM25 & 0.714 & 0.786 & 0.950 & 0.988 & 0.282 & 0.666 & 0.833 & 0.083 & 0.500 & 44.86 \\
+Ablation: w/o Visual & 0.643 & 0.714 & 0.875 & 0.725 & 0.394 & 0.759 & 0.829 & 0.000 & 0.500 & 123.83 \\
+Ablation: w/o CRAG \& Verify & 0.714 & 0.679 & 0.750 & 0.787 & 0.452 & 0.785 & 1.000 & 0.000 & 0.000 & 34.23 \\
+\bottomrule
+\end{tabular}
+\caption{Benchmark and Ablation Results (benchmark scientific)}
+\label{tab:benchmark_scientific}
+\end{table*}

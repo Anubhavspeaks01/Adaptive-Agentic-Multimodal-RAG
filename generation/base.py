@@ -4,7 +4,7 @@ Defines the contract for candidate answer drafting and atomic claim extraction.
 """
 
 from abc import ABC, abstractmethod
-from typing import List, Optional
+from typing import Dict, List, Optional
 from pydantic import BaseModel, Field
 from ingestion.schemas import CanonicalEvidence, ModalityType
 
@@ -25,10 +25,11 @@ class CandidateAnswer(BaseModel):
     answer_text: str
     claims: List[AtomicClaim] = Field(default_factory=list)
     evidence_used: List[str] = Field(default_factory=list, description="IDs of evidence chunks referenced")
+    token_usage: Dict[str, int] = Field(default_factory=dict, description="Prompt/completion/total token counts")
 
 
 class VisionLanguageModel(ABC):
-    """Abstract interface for Vision-Language Models (e.g. Qwen3-VL, Claude 3.5, GPT-4o)."""
+    """Abstract interface for Vision-Language Models (e.g. Gemini 2.5 Flash, GPT-4o)."""
 
     @abstractmethod
     def generate_candidate_answer(

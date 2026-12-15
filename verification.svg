@@ -1,0 +1,277 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 950" width="1600" height="950" style="background:#ffffff; font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="bgGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+    <linearGradient id="supGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ecfdf5"/>
+      <stop offset="100%" stop-color="#a7f3d0"/>
+    </linearGradient>
+    <linearGradient id="contraGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef2f2"/>
+      <stop offset="100%" stop-color="#fecaca"/>
+    </linearGradient>
+    <linearGradient id="insuffGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+
+    <!-- Filters -->
+    <filter id="shadow2" x="-5%" y="-5%" width="110%" height="115%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+
+    <!-- Markers -->
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1600" height="950" fill="url(#bgGrad2)"/>
+
+  <!-- Title & Subtitle -->
+  <g transform="translate(50, 35)">
+    <text x="0" y="24" font-size="22" font-weight="800" fill="#0f172a" letter-spacing="-0.5px">Claim-Level Verification State Machine &amp; Dynamic Recovery Actions</text>
+    <text x="0" y="46" font-size="13" font-weight="500" fill="#64748b">Cross-Modal Verification Rules, Conflict Detection, Failure Diagnostics, and Bounded Recovery Execution</text>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- LEFT SECTION: Inputs & Claim-Level States                -->
+  <!-- ======================================================== -->
+  <!-- Candidate Answer Decomposition -->
+  <g transform="translate(50, 100)">
+    <rect width="320" height="230" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow2)"/>
+    <rect width="320" height="38" rx="14" fill="#f1f5f9"/>
+    <rect y="24" width="320" height="14" fill="#f1f5f9"/>
+    <text x="18" y="25" font-size="12" font-weight="700" fill="#334155">1. ATOMIC CLAIM INPUTS (c_i ∈ C)</text>
+
+    <!-- Claim items -->
+    <g transform="translate(15, 52)">
+      <rect width="290" height="48" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+      <text x="12" y="20" font-size="11" font-weight="700" fill="#0f172a">Claim c₁ [Textual Metric]:</text>
+      <text x="12" y="38" font-size="10.5" fill="#475569">"Trainable parameters are reduced by 10,000x"</text>
+    </g>
+    <g transform="translate(15, 108)">
+      <rect width="290" height="48" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+      <text x="12" y="20" font-size="11" font-weight="700" fill="#0f172a">Claim c₂ [Tabular Metric]:</text>
+      <text x="12" y="38" font-size="10.5" fill="#475569">"Table 1 shows WikiSQL execution accuracy of 86.2%"</text>
+    </g>
+    <g transform="translate(15, 164)">
+      <rect width="290" height="52" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+      <text x="12" y="20" font-size="11" font-weight="700" fill="#0f172a">Claim c₃ [Cross-Modal Comparison]:</text>
+      <text x="12" y="36" font-size="10" fill="#475569">"Figure 2 architecture reflects efficiency in Table 1"</text>
+    </g>
+  </g>
+
+  <!-- Retrieved Multimodal Evidence Units -->
+  <g transform="translate(50, 355)">
+    <rect width="320" height="230" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow2)"/>
+    <rect width="320" height="38" rx="14" fill="#f1f5f9"/>
+    <rect y="24" width="320" height="14" fill="#f1f5f9"/>
+    <text x="18" y="25" font-size="12" font-weight="700" fill="#334155">2. MULTIMODAL EVIDENCE POOL (E)</text>
+
+    <!-- Evidence items -->
+    <g transform="translate(15, 52)">
+      <rect width="290" height="48" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+      <text x="12" y="20" font-size="11" font-weight="700" fill="#1e40af">E_text [Page 3]: Text Section</text>
+      <text x="12" y="38" font-size="10.5" fill="#334155">"We reduce storage requirements by 3 orders of magnitude"</text>
+    </g>
+    <g transform="translate(15, 108)">
+      <rect width="290" height="48" rx="8" fill="#ecfdf5" stroke="#a7f3d0"/>
+      <text x="12" y="20" font-size="11" font-weight="700" fill="#065f46">E_table [Page 4]: Table 1</text>
+      <text x="12" y="38" font-size="10.5" fill="#334155">"LoRA parameters: 41M vs Full Fine-Tuning: 64M"</text>
+    </g>
+    <g transform="translate(15, 164)">
+      <rect width="290" height="52" rx="8" fill="#f5f3ff" stroke="#ddd6fe"/>
+      <text x="12" y="20" font-size="11" font-weight="700" fill="#6d28d9">E_fig [Page 2]: Figure 2 &amp; Caption</text>
+      <text x="12" y="36" font-size="10" fill="#334155">"Linear rank decomposition ΔW = B · A, r &lt;&lt; d"</text>
+    </g>
+  </g>
+
+  <!-- Connect inputs to central engine -->
+  <path d="M 370 215 C 400 215, 400 340, 420 340" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M 370 470 C 400 470, 400 360, 420 360" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- ======================================================== -->
+  <!-- CENTER SECTION: Verification States & Rules Engine        -->
+  <!-- ======================================================== -->
+  <g transform="translate(420, 100)">
+    <rect width="450" height="770" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow2)"/>
+    <rect width="450" height="42" rx="16" fill="#f1f5f9"/>
+    <rect y="26" width="450" height="16" fill="#f1f5f9"/>
+    <text x="20" y="27" font-size="13" font-weight="700" fill="#334155">3. CROSS-MODAL VERIFICATION STATES</text>
+
+    <!-- State 1: SUPPORTED -->
+    <g transform="translate(20, 60)">
+      <rect width="410" height="150" rx="12" fill="url(#supGrad)" stroke="#10b981" stroke-width="1.5"/>
+      <text x="20" y="26" font-size="14" font-weight="800" fill="#065f46">STATE 1: SUPPORTED (c_i ∈ S)</text>
+      <text x="20" y="48" font-size="11.5" font-weight="600" fill="#047857">Condition: Entailment &amp; Parameter Match</text>
+      <text x="20" y="68" font-size="11" fill="#334155">• Claim proposition is directly substantiated by E_m</text>
+      <text x="20" y="86" font-size="11" fill="#334155">• Coverage ratio Cov(c_i) ≥ 0.80</text>
+      <text x="20" y="104" font-size="11" fill="#334155">• No conflicting cross-modal claims detected</text>
+      
+      <rect x="20" y="114" width="370" height="26" rx="6" fill="#ffffff" stroke="#6ee7b7"/>
+      <text x="30" y="132" font-size="11" font-weight="700" fill="#065f46">Action: Append Evidence ID, +w_s to VCS Score</text>
+    </g>
+
+    <!-- State 2: CONTRADICTED -->
+    <g transform="translate(20, 225)">
+      <rect width="410" height="165" rx="12" fill="url(#contraGrad)" stroke="#ef4444" stroke-width="1.5"/>
+      <text x="20" y="26" font-size="14" font-weight="800" fill="#991b1b">STATE 2: CONTRADICTED (c_i ∈ X)</text>
+      <text x="20" y="48" font-size="11.5" font-weight="600" fill="#b91c1c">Condition: Factual Inconsistency / Modality Disagreement</text>
+      <text x="20" y="68" font-size="11" fill="#7f1d1d">• Numerical mismatch: Text value ≠ Table value</text>
+      <text x="20" y="86" font-size="11" fill="#7f1d1d">• Trend conflict: Table metrics oppose Figure visual slope</text>
+      <text x="20" y="104" font-size="11" fill="#7f1d1d">• CrossModalConflict record emitted with evidence IDs</text>
+
+      <rect x="20" y="120" width="370" height="34" rx="6" fill="#ffffff" stroke="#fca5a5"/>
+      <text x="30" y="136" font-size="11" font-weight="700" fill="#991b1b">Action: Heavy Penalty -w_c to VCS;</text>
+      <text x="30" y="148" font-size="10.5" font-weight="600" fill="#dc2626">Pass conflict to Diagnostician for Targeted Re-Retrieval</text>
+    </g>
+
+    <!-- State 3: INSUFFICIENT / UNSUPPORTED -->
+    <g transform="translate(20, 405)">
+      <rect width="410" height="155" rx="12" fill="url(#insuffGrad)" stroke="#f59e0b" stroke-width="1.5"/>
+      <text x="20" y="26" font-size="14" font-weight="800" fill="#92400e">STATE 3: INSUFFICIENT / UNSUPPORTED (c_i ∈ U)</text>
+      <text x="20" y="48" font-size="11.5" font-weight="600" fill="#b45309">Condition: Missing Modality / Low Coverage</text>
+      <text x="20" y="68" font-size="11" fill="#78350f">• Crucial entity or metric ungrounded in retrieved chunks</text>
+      <text x="20" y="86" font-size="11" fill="#78350f">• Parameter coverage Cov(c_i) &lt; 0.50</text>
+      <text x="20" y="104" font-size="11" fill="#78350f">• Target modality was unindexed or filtered out</text>
+
+      <rect x="20" y="116" width="370" height="28" rx="6" fill="#ffffff" stroke="#fde68a"/>
+      <text x="30" y="134" font-size="11" font-weight="700" fill="#b45309">Action: Trigger Modality Expansion &amp; Broad Search</text>
+    </g>
+
+    <!-- Summary Statistics in Verifier -->
+    <g transform="translate(20, 580)">
+      <rect width="410" height="170" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+      <text x="18" y="24" font-size="12" font-weight="700" fill="#334155">Aggregate Verification State Vector</text>
+      
+      <rect x="18" y="38" width="374" height="28" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="28" y="56" font-family="'Times New Roman', serif" font-size="12" font-weight="bold" fill="#0f172a">V_state = [ |S|/N, |X|/N, |U|/N, Cov_avg, Conflicts_detected ]</text>
+
+      <text x="18" y="90" font-size="11" fill="#475569">• Evaluated across all N claims simultaneously</text>
+      <text x="18" y="108" font-size="11" fill="#475569">• Determines transition route in LangGraph orchestrator</text>
+      <text x="18" y="126" font-size="11" font-weight="600" fill="#2563eb">• Bounded loop trigger: |X| &gt; 0 or |U| &gt; 0 and k &lt; 3</text>
+    </g>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- RIGHT SECTION: Diagnostic & Bounded Recovery Execution  -->
+  <!-- ======================================================== -->
+  <g transform="translate(910, 100)">
+    <rect width="640" height="770" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow2)"/>
+    <rect width="640" height="42" rx="16" fill="#f1f5f9"/>
+    <rect y="26" width="640" height="16" fill="#f1f5f9"/>
+    <text x="20" y="27" font-size="13" font-weight="700" fill="#334155">4. AGENTIC FAILURE DIAGNOSTIC &amp; RECOVERY ACTIONS</text>
+
+    <!-- Connect Verifier to Diagnostician -->
+    <path d="M 870 300 C 890 300, 890 140, 930 140" stroke="#dc2626" stroke-width="2" marker-end="url(#arrRed)"/>
+    <path d="M 870 470 C 890 470, 890 200, 930 200" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- Failure Diagnostician Card -->
+    <g transform="translate(20, 60)">
+      <rect width="600" height="175" rx="12" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.5"/>
+      <text x="20" y="26" font-size="14" font-weight="800" fill="#9f1239">Agentic Failure Diagnostician (Milestone 7)</text>
+      <text x="20" y="48" font-size="11.5" font-weight="600" fill="#be123c">Root-Cause Analysis &amp; Action Synthesis:</text>
+
+      <g transform="translate(20, 60)">
+        <rect width="175" height="100" rx="8" fill="#ffffff" stroke="#fecdd3"/>
+        <text x="10" y="20" font-size="11" font-weight="700" fill="#9f1239">Pattern A: Value Conflict</text>
+        <text x="10" y="38" font-size="10" fill="#475569">• Target: Table vs Text</text>
+        <text x="10" y="54" font-size="10" fill="#475569">• Action: Broaden Table search</text>
+        <text x="10" y="70" font-size="10" fill="#475569">• Retrieve adjacent columns</text>
+        <text x="10" y="88" font-size="10" font-weight="600" fill="#e11d48">Expand numerical context</text>
+      </g>
+
+      <g transform="translate(210, 60)">
+        <rect width="175" height="100" rx="8" fill="#ffffff" stroke="#fecdd3"/>
+        <text x="10" y="20" font-size="11" font-weight="700" fill="#9f1239">Pattern B: Visual Mismatch</text>
+        <text x="10" y="38" font-size="10" fill="#475569">• Target: Figure / Chart</text>
+        <text x="10" y="54" font-size="10" fill="#475569">• Action: Retrieve SigLIP</text>
+        <text x="10" y="70" font-size="10" fill="#475569">• Pull Figure caption chunk</text>
+        <text x="10" y="88" font-size="10" font-weight="600" fill="#e11d48">Multi-modal anchor fusion</text>
+      </g>
+
+      <g transform="translate(400, 60)">
+        <rect width="180" height="100" rx="8" fill="#ffffff" stroke="#fecdd3"/>
+        <text x="10" y="20" font-size="11" font-weight="700" fill="#9f1239">Pattern C: Low Coverage</text>
+        <text x="10" y="38" font-size="10" fill="#475569">• Target: Missing Entity</text>
+        <text x="10" y="54" font-size="10" fill="#475569">• Action: Synonym expansion</text>
+        <text x="10" y="70" font-size="10" fill="#475569">• Increase Top-K budget to 8</text>
+        <text x="10" y="88" font-size="10" font-weight="600" fill="#e11d48">Expanded query routing</text>
+      </g>
+    </g>
+
+    <!-- Arrow down to Bounded Loop Controller -->
+    <path d="M 320 235 L 320 270" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- Bounded Iteration Controller Box -->
+    <g transform="translate(20, 275)">
+      <rect width="600" height="120" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+      <text x="20" y="26" font-size="14" font-weight="800" fill="#1e40af">Bounded Iteration Controller (Loop Counter: k ∈ {1, 2, 3})</text>
+      
+      <g transform="translate(20, 42)">
+        <rect width="265" height="65" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+        <text x="12" y="22" font-size="11" font-weight="700" fill="#1e40af">Condition: k &lt; 3 and (|X| &gt; 0 or |U| &gt; 0)</text>
+        <text x="12" y="40" font-size="10.5" fill="#1d4ed8">✔ ReRetrievalAction dispatched</text>
+        <text x="12" y="56" font-size="10.5" font-weight="600" fill="#2563eb">→ Re-retrieve evidence &amp; re-draft answer</text>
+      </g>
+
+      <g transform="translate(305, 42)">
+        <rect width="275" height="65" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+        <text x="12" y="22" font-size="11" font-weight="700" fill="#1e40af">Condition: k ≥ 3 or All Claims Supported</text>
+        <text x="12" y="40" font-size="10.5" fill="#1d4ed8">✔ Terminate recovery loop</text>
+        <text x="12" y="56" font-size="10.5" font-weight="600" fill="#059669">→ Route to Final VCS Scoring &amp; Decision</text>
+      </g>
+    </g>
+
+    <!-- Arrow down to Final Decision Policy -->
+    <path d="M 320 395 L 320 435" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- Final Decision Policy (Milestone 8) -->
+    <g transform="translate(20, 440)">
+      <rect width="600" height="305" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="20" y="26" font-size="14" font-weight="800" fill="#0f172a">Final Verdict &amp; Selective Abstention Policy (Milestone 8)</text>
+
+      <!-- Branch 1: High Confidence -->
+      <g transform="translate(20, 45)">
+        <rect width="560" height="68" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.2"/>
+        <text x="16" y="22" font-size="12" font-weight="800" fill="#065f46">POLICY A: GROUNDED ANSWER (VCS ≥ 0.80, |X| = 0)</text>
+        <text x="16" y="40" font-size="10.5" fill="#047857">• All assertions substantiated with high parameter alignment</text>
+        <text x="16" y="56" font-size="10.5" fill="#047857">• Returns grounded answer with exact spatial citations: [p. 4, tab_1], [p. 2, fig_2]</text>
+      </g>
+
+      <!-- Branch 2: Moderate / Warned -->
+      <g transform="translate(20, 122)">
+        <rect width="560" height="68" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2"/>
+        <text x="16" y="22" font-size="12" font-weight="800" fill="#92400e">POLICY B: WARNED PARTIAL ANSWER (0.50 ≤ VCS &lt; 0.80, |X| = 0)</text>
+        <text x="16" y="40" font-size="10.5" fill="#78350f">• Core claims supported, but secondary propositions have partial evidence coverage</text>
+        <text x="16" y="56" font-size="10.5" fill="#78350f">• Emits answer accompanied by structured caution warning</text>
+      </g>
+
+      <!-- Branch 3: Selective Abstention -->
+      <g transform="translate(20, 200)">
+        <rect width="560" height="95" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+        <text x="16" y="24" font-size="12.5" font-weight="800" fill="#991b1b">POLICY C: SELECTIVE ABSTENTION (VCS &lt; 0.50 or |X| &gt; 0)</text>
+        <text x="16" y="44" font-size="11" font-weight="700" fill="#b91c1c">Zero-Tolerance Factual Contradiction Refusal:</text>
+        <text x="16" y="62" font-size="10.5" fill="#7f1d1d">• Explicit refusal: "Unable to answer with sufficient confidence based on the provided document"</text>
+        <text x="16" y="80" font-size="10.5" font-weight="600" fill="#dc2626">• Provides transparent structural audit: Disputed claims, conflicting modalities, and rejected numbers</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Global Footer Caption -->
+  <text x="800" y="920" font-size="13" font-style="italic" fill="#64748b" text-anchor="middle">Fig. 2. Claim-level verification states (Supported, Contradicted, Insufficient), agentic failure diagnostics, and bounded recovery actions.</text>
+</svg>

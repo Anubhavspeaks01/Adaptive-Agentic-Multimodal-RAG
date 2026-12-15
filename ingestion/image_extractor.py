@@ -233,6 +233,52 @@ def extract_page_figures(
     return extracted_figures
 
 
+def enrich_figures_with_vlm(
+    figures: List[ExtractedFigure],
+    llm_client=None,
+    max_figures: int = 25,
+) -> List[ExtractedFigure]:
+    """Generate structured VLM descriptions for extracted charts, plots, and architecture diagrams.
+
+    Populates `figure.vlm_description` when a multimodal LLM API (e.g., Gemini) is active.
+    """
+    if not figures:
+        return figures
+
+    try:
+        from generation.llm_client import MultimodalLLMClient
+        client = llm_client or MultimodalLLMClient()
+        if not client.is_available:
+            return figures
+    except Exception:
+        return figures
+
+    for fig in figures[:max_figures]:
+        if fig.vlm_description:
+            continue
+        if not fig.image_path or not Path(fig.image_path).is_file():
+            continue
+
+        caption_ctx = f"Known caption: {fig.caption}\n" if fig.caption else ""
+        prompt = (
+            f"{caption_ctx}"
+            "Analyze this figure/chart/diagram from a document. Provide a concise, information-dense "
+            "description covering: (1) figure/chart type, (2) axes, labels, legend, or architecture components, "
+            "and (3) exact numerical values, trends, or comparisons shown. Do not speculate beyond what is visible."
+        )
+        resp = client.generate(
+            prompt=prompt,
+            system_prompt="You are a precise scientific and financial figure transcription assistant.",
+            image_paths=[fig.image_path],
+            temperature=0.0,
+            max_tokens=450,
+        )
+        if resp and resp.text:
+            fig.vlm_description = resp.text.strip()
+
+    return figures
+
+
 def extract_pdf_document_figures(
     pdf_path: str,
     document_id: str,

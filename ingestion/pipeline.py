@@ -1,17 +1,17 @@
 """Unified Document Ingestion Pipeline.
 
-Orchestrates PDF layout parsing, table extraction, figure rendering, caption linking,
-and context-aware chunking into a canonical multimodal evidence catalog.
+Orchestrates PDF layout parsing (with OCR fallback), hybrid table extraction,
+figure rendering, VLM figure/chart structured captioning, and context-aware chunking
+into a canonical multimodal evidence catalog.
 """
 
 import argparse
-import json
 import logging
 from pathlib import Path
 from typing import Optional
 from config.settings import get_settings
 from ingestion.chunker import chunk_text_blocks
-from ingestion.image_extractor import extract_pdf_document_figures
+from ingestion.image_extractor import enrich_figures_with_vlm, extract_pdf_document_figures
 from ingestion.metadata import extract_document_metadata
 from ingestion.pdf_parser import parse_pdf_document_text
 from ingestion.schemas import CanonicalEvidence, ExtractedDocument, ModalityType
@@ -25,6 +25,7 @@ def ingest_pdf(
     output_dir: Optional[str] = None,
     figures_dir: Optional[str] = None,
     document_id: Optional[str] = None,
+    enable_vlm_captioning: Optional[bool] = None,
 ) -> ExtractedDocument:
     """Run full multimodal ingestion pipeline on a PDF file."""
     settings = get_settings()
@@ -42,15 +43,16 @@ def ingest_pdf(
     doc_id = metadata.document_id
     logger.info(f"Ingesting document '{metadata.filename}' (ID: {doc_id}, Pages: {metadata.num_pages})")
 
-    # 2. Text layout & section extraction
-    text_blocks = parse_pdf_document_text(str(path))
+    # 2. Text layout & section extraction (with OCR fallback on scanned pages)
+    use_ocr = settings.ingestion.enable_ocr or metadata.is_scanned
+    text_blocks = parse_pdf_document_text(str(path), enable_ocr=use_ocr)
     logger.info(f"Extracted {len(text_blocks)} layout text blocks across {metadata.num_pages} pages")
 
-    # 3. Table extraction
-    tables = extract_pdf_document_tables(str(path))
+    # 3. Table extraction (PyMuPDF + pdfplumber fallback)
+    tables = extract_pdf_document_tables(str(path), strategy=settings.ingestion.table_strategy)
     logger.info(f"Extracted {len(tables)} tables")
 
-    # 4. Figure & Chart extraction with caption linking
+    # 4. Figure & Chart extraction with caption linking + optional Gemini VLM transcription
     figures = extract_pdf_document_figures(
         pdf_path=str(path),
         document_id=doc_id,
@@ -59,6 +61,13 @@ def ingest_pdf(
         min_height=settings.ingestion.min_image_height,
         render_dpi=settings.ingestion.render_dpi,
     )
+    do_vlm_cap = (
+        settings.ingestion.enable_vlm_figure_captioning
+        if enable_vlm_captioning is None
+        else enable_vlm_captioning
+    )
+    if do_vlm_cap and figures:
+        figures = enrich_figures_with_vlm(figures)
     logger.info(f"Extracted {len(figures)} figures/charts")
 
     # 5. Context-aware text chunking
@@ -118,7 +127,13 @@ def ingest_pdf(
 
     # C. Figures as Evidence
     for figure in figures:
-        content_desc = figure.caption or f"Visual figure/chart on page {figure.page}."
+        desc_parts = []
+        if figure.caption:
+            desc_parts.append(figure.caption)
+        if figure.vlm_description:
+            desc_parts.append(f"Visual Analysis: {figure.vlm_description}")
+        content_desc = "\n".join(desc_parts) if desc_parts else f"Visual figure/chart on page {figure.page}."
+
         evidence_items.append(
             CanonicalEvidence(
                 evidence_id=figure.figure_id,
@@ -135,6 +150,7 @@ def ingest_pdf(
                     "width": figure.width,
                     "height": figure.height,
                     "format": figure.format,
+                    "has_vlm_description": bool(figure.vlm_description),
                 },
             )
         )
@@ -165,7 +181,6 @@ def ingest_pdf(
         evidence_items=evidence_items,
     )
 
-    # 7. Persist structured JSON artifact
     json_path = out_dir / f"{doc_id}.json"
     with open(json_path, "w", encoding="utf-8") as f:
         f.write(extracted_doc.model_dump_json(indent=2))

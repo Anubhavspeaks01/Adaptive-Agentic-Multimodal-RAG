@@ -1,5 +1,6 @@
 """Context-aware hierarchical text chunking preserving document traceability."""
 
+import re
 from typing import List, Optional
 from pydantic import BaseModel, Field
 from ingestion.schemas import BoundingBox, ExtractedTextBlock
@@ -37,6 +38,26 @@ def _union_bboxes(boxes: List[BoundingBox]) -> BoundingBox:
     )
 
 
+def _sentence_aware_overlap(text: str, overlap_words: int) -> str:
+    """Select trailing complete sentences (up to overlap_words) for clean chunk continuity."""
+    if overlap_words <= 0 or not text:
+        return ""
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", text) if s.strip()]
+    if len(sentences) > 1:
+        selected: List[str] = []
+        total_w = 0
+        for sent in reversed(sentences):
+            w_cnt = len(sent.split())
+            if total_w + w_cnt <= max(overlap_words * 2, overlap_words + 15):
+                selected.insert(0, sent)
+                total_w += w_cnt
+            else:
+                break
+        if selected:
+            return " ".join(selected)
+    return " ".join(text.split()[-overlap_words:])
+
+
 def chunk_text_blocks(
     blocks: List[ExtractedTextBlock],
     document_id: str,
@@ -47,7 +68,6 @@ def chunk_text_blocks(
     chunks: List[ExtractedChunk] = []
     chunk_counter = 1
 
-    # Group by page first to maintain strict page traceability
     pages = sorted(list(set(b.page for b in blocks)))
 
     for page_num in pages:
@@ -63,17 +83,15 @@ def chunk_text_blocks(
             words = block.text.split()
             word_count = len(words)
 
-            # Check if section changed or buffer would exceed max words
             section_changed = (
                 current_section is not None
                 and block.section is not None
                 and current_section != block.section
-                and current_words >= (max_words // 2)
+                and current_words >= max(25, max_words // 3)
             )
             buffer_full = (current_words + word_count) > max_words
 
             if (section_changed or buffer_full) and current_text_segments:
-                # Flush current chunk
                 combined_text = " ".join(current_text_segments)
                 chunk_id = f"{document_id}_p{page_num}_chk_{chunk_counter:03d}"
                 union_box = _union_bboxes(current_boxes)
@@ -92,11 +110,10 @@ def chunk_text_blocks(
                 )
                 chunk_counter += 1
 
-                # Keep overlap words if still within the same section and page
                 if overlap_words > 0 and not section_changed:
-                    overlap_tokens = combined_text.split()[-overlap_words:]
-                    current_text_segments = [" ".join(overlap_tokens)]
-                    current_words = len(overlap_tokens)
+                    overlap_str = _sentence_aware_overlap(combined_text, overlap_words)
+                    current_text_segments = [overlap_str] if overlap_str else []
+                    current_words = len(overlap_str.split()) if overlap_str else 0
                     current_block_ids = [current_block_ids[-1]] if current_block_ids else []
                     current_boxes = [current_boxes[-1]] if current_boxes else []
                 else:
@@ -112,7 +129,6 @@ def chunk_text_blocks(
             if block.section:
                 current_section = block.section
 
-        # Flush remaining page content
         if current_text_segments:
             combined_text = " ".join(current_text_segments)
             chunk_id = f"{document_id}_p{page_num}_chk_{chunk_counter:03d}"
